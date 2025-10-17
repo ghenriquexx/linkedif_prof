@@ -8,14 +8,15 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     
     <style>
+        /* MELHORIA NO MODO CLARO */
         :root {
-            --color-primary: #1e8449;
-            --color-secondary: #c0392b;
-            --bg-page: #f9f9f9;
+            --color-primary: #1e8449; /* Verde mais escuro e sólido para acessibilidade */
+            --color-secondary: #c0392b; /* Vermelho/Destaque Secundário */
+            --bg-page: #f9f9f9; /* Fundo mais claro */
             --bg-card: #ffffff; 
-            --bg-input: #eff3f8;
-            --bg-hover: #e8e8e8;
-            --text-primary: #2c3e50;
+            --bg-input: #eff3f8; /* Fundo de inputs suave */
+            --bg-hover: #e8e8e8; /* Hover mais visível */
+            --text-primary: #2c3e50; /* Texto escuro, mas não preto total */
             --text-secondary: #7f8c8d;
             --text-link: var(--color-primary);
             --border-light: #dcdcdc;
@@ -24,19 +25,21 @@
             --transition-fast: all 0.15s ease-in-out;
         }
 
+        /* MELHORIA NO MODO ESCURO */
         body[data-theme="dark"] {
-            --color-primary: #34a853;
+            --color-primary: #34a853; /* Verde mais vibrante para contraste */
             --color-secondary: #e74c3c; 
-            --bg-page: #0d1117;
-            --bg-card: #161b22;
-            --bg-input: #21262d;
-            --bg-hover: #30363d;
-            --text-primary: #f0f6fc;
+            --bg-page: #0d1117; /* Fundo escuro */
+            --bg-card: #161b22; /* Card escuro */
+            --bg-input: #21262d; /* Input escuro */
+            --bg-hover: #30363d; /* Hover escuro */
+            --text-primary: #f0f6fc; /* Texto claro */
             --text-secondary: #8b949e;
             --border-light: #30363d; 
             --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.4); 
         }
 
+        /* Base */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Poppins', sans-serif;
@@ -46,7 +49,7 @@
             font-size: 14px;
             transition: background-color var(--transition-fast), color var(--transition-fast);
         }
-        a { text-decoration: none; }
+        a { text-decoration: none; color: var(--text-link); }
         img { display: block; max-width: 100%; }
 
         /* Header */
@@ -55,6 +58,7 @@
             border-bottom: 1px solid var(--border-light);
             box-shadow: var(--shadow-subtle);
             position: sticky; top: 0; z-index: 999;
+            transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
         }
         header .container {
             max-width: 1200px;
@@ -68,6 +72,7 @@
         .logo {
             font-size: 1.6rem;
             font-weight: 700;
+            color: var(--color-primary); 
             letter-spacing: 0.5px;
             display: flex; 
             align-items: center;
@@ -77,13 +82,11 @@
             font-size: 1.4rem; 
             color: var(--color-primary);
         }
-        .logo .link-part {
-            color: var(--color-primary);
-        }
-        .logo .if-part {
-            color: var(--text-primary);
+        .logo span { 
+            color: var(--text-primary); 
         }
 
+        /* Search Bar */
         .search-bar {
             position: relative;
             flex-grow: 1; 
@@ -99,9 +102,11 @@
             color: var(--text-primary);
             outline: none;
             font-size: 0.9rem;
+            transition: var(--transition-fast);
         }
         .search-bar input::placeholder {
             color: var(--text-secondary);
+            opacity: 0.7;
         }
         .search-bar input:focus {
             border: 2px solid var(--color-primary);
@@ -114,8 +119,11 @@
             font-size: 0.9rem;
         }
 
+        /* Navigation */
         nav { display: flex; gap: 5px; height: 100%; }
+
         nav a.nav-item, nav button.nav-item {
+            position: relative; 
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -125,6 +133,7 @@
             padding: 0 16px;
             height: 100%;
             border-bottom: 2px solid transparent;
+            transition: var(--transition-fast);
             background: none;
             border: none;
             cursor: pointer;
@@ -133,19 +142,21 @@
         nav a.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
         nav a:not(.active):hover, nav button.nav-item:hover { color: var(--text-primary); }
 
+        /* Toggle de Tema */
         .theme-toggle-btn {
             color: var(--text-secondary); 
         }
         .theme-toggle-btn i::before {
-            content: "\f186";
+            content: "\f186"; /* Ícone de lua (modo escuro) por padrão */
         }
         body[data-theme="dark"] .theme-toggle-btn i::before {
-            content: "\f185";
+            content: "\f185"; /* Ícone de sol quando estiver no modo escuro */
         }
         .theme-toggle-btn:hover {
             color: var(--text-primary);
         }
 
+        /* Pop-up do Perfil na Header */
         .profile-menu-container {
             position: relative;
             height: 100%;
@@ -153,17 +164,25 @@
             align-items: center;
             padding: 0 10px;
         }
+        .profile-menu-link {
+            display: block;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .profile-menu-link img { 
             width: 26px; height: 26px; border-radius: 50%;
             border: 1px solid var(--border-light); 
+            transition: border-color 0.2s;
         }
         .profile-menu-link:hover img {
             border-color: var(--color-primary);
         }
 
         .profile-popup {
-            right: 0; 
-            left: auto; 
+            right: 0 !important; 
+            left: auto !important;
             width: 280px; 
         }
 
@@ -173,12 +192,14 @@
             gap: 10px;
             padding: 15px; 
             background-color: var(--bg-hover); 
+            color: var(--text-primary);
             border-bottom: 1px solid var(--border-light);
         }
         .profile-info img {
             width: 50px;
             height: 50px;
             border-radius: 50%;
+            flex-shrink: 0;
         }
         .profile-info h4 {
             font-size: 1rem;
@@ -203,6 +224,7 @@
             color: var(--color-primary);
             font-weight: 600;
             font-size: 0.85rem;
+            transition: background-color 0.15s;
             cursor: pointer; 
         }
         .profile-popup .view-all:hover {
@@ -212,10 +234,13 @@
             color: var(--color-secondary);
         }
 
+        /* --- Popups Alinhados à Direita (Restantes) --- */
         .popup {
             position: absolute;
             top: 52px; 
             right: 0; 
+            left: auto; 
+            
             width: 300px; 
             background-color: var(--bg-card);
             border: 1px solid var(--border-light);
@@ -223,16 +248,19 @@
             box-shadow: var(--shadow-subtle);
             z-index: 900;
             overflow: hidden;
+            
             opacity: 0;
             visibility: hidden;
             transform: translateY(-10px);
             transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
         }
+
         .popup.show {
             opacity: 1;
             visibility: visible;
             transform: translateY(0);
         }
+
         .popup-header {
             background-color: var(--color-primary); 
             color: white; 
@@ -241,24 +269,39 @@
             font-size: 0.95rem;
             border-bottom: 1px solid var(--border-light);
         }
+
         .popup-body {
             padding: 0;
         }
+
+        .popup-body .empty-state {
+            padding: 15px;
+            color: var(--text-secondary);
+            text-align: center;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
         .notification-item {
             padding: 10px 15px;
             border-bottom: 1px solid var(--border-light);
             font-size: 0.85rem;
             cursor: pointer;
+            transition: background-color 0.15s;
+            line-height: 1.3;
+            color: var(--text-primary);
             display: flex; 
             align-items: center;
             gap: 8px;
         }
+
         .notification-item:last-of-type {
             border-bottom: none;
         }
         .notification-item:hover {
             background-color: var(--bg-hover);
         }
+
         .popup-body .view-all {
             display: block;
             text-align: center;
@@ -268,12 +311,13 @@
             font-weight: 600;
             font-size: 0.8rem;
             border-top: 1px solid var(--border-light);
+            transition: background-color 0.15s;
         }
         .popup-body .view-all:hover {
             background-color: var(--bg-hover);
         }
 
-        /* Main Layout */
+        /* Main Layout: Restaurado para 3 colunas */
         main.container {
             max-width: 1128px;
             margin: 25px auto;
@@ -283,22 +327,18 @@
             align-items: start;
             padding: 0 20px; 
         }
-        .left-sidebar, .right-sidebar { 
+
+        /* Left Sidebar - Perfil e Atalhos */
+        .left-sidebar { 
             position: sticky; 
             top: 77px; 
             align-self: flex-start; 
         }
-
-        /* Cards */
-        .card {
-            background-color: var(--bg-card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-subtle);
-            padding: 16px;
-            margin-bottom: 10px;
+        .left-sidebar .card {
+            margin-bottom: 15px;
         }
 
-        /* Profile Card */
+        /* Perfil Card (Sidebar) */
         .profile-shortcut-card {
             padding: 0;
             overflow: hidden;
@@ -327,8 +367,50 @@
             font-weight: 600;
             margin: 8px 0 2px;
         }
+        .profile-shortcut-card p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .profile-shortcut-card .profile-stats {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 15px;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+        .profile-shortcut-card .profile-stats a {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            transition: color 0.2s;
+        }
+        .profile-shortcut-card .profile-stats a:hover {
+            color: var(--color-primary);
+        }
+        .profile-shortcut-card .profile-stats span {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
 
-        /* Feed */
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-subtle);
+            padding: 16px;
+            margin-bottom: 10px;
+            transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        /* Center Section - Feed Styles */
+        #sl{
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
         .create-post {
             display: flex;
             flex-direction: column;
@@ -342,6 +424,7 @@
         }
         .post-input-area img {
             width: 48px; height: 48px; border-radius: 50%;
+            flex-shrink: 0;
         }
         .post-input-area button {
             flex-grow: 1;
@@ -353,15 +436,66 @@
             font-weight: 500;
             color: var(--text-secondary);
             cursor: pointer;
+            transition: var(--transition-fast);
         }
         .post-input-area button:hover {
             background-color: var(--bg-hover);
             border-color: var(--color-primary);
         }
+        .create-options {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+        }
+        .create-options button {
+            border: none; background: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex; align-items: center; gap: 8px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .create-options button:hover { background-color: var(--bg-hover); }
+        .create-options .green { color: var(--color-primary); }
+        .create-options .red { color: var(--color-secondary); }
 
+        /* Feed Divider and Filter */
+        .feed-divider {
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            padding: 8px 16px;
+        }
+        .feed-divider hr {
+            flex-grow: 1;
+            border: none;
+            border-top: 1px solid var(--border-light);
+        }
+        .feed-divider span {
+            padding: 0 10px;
+        }
+        .feed-filter button {
+            background: none; border: none;
+            color: var(--text-secondary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+        .feed-filter button.active {
+            color: var(--color-primary);
+            background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+        }
+        body[data-theme="dark"] .feed-filter button.active {
+            background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+        }
         .feed-item {
             padding: 16px 0;
             margin-top: 10px;
+            transition: background-color var(--transition-fast);
         }
         .feed-item:hover {
             background-color: var(--bg-hover);
@@ -371,7 +505,7 @@
             align-items: flex-start;
             margin: 0 16px 10px 16px;
         }
-        .feed-author img { width: 48px; height: 48px; border-radius: 50%; }
+        .feed-author img { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; }
         .author-details { line-height: 1.3; }
         .feed-author h5 { font-size: 0.95rem; font-weight: 600; margin-top: 0;}
         .feed-author small { color: var(--text-secondary); font-size: 0.7rem;}
@@ -383,6 +517,8 @@
             border-bottom: 1px solid var(--border-light);
             max-height: 700px;
             overflow: hidden;
+            display: flex;
+            align-items: center;
         }
         .feed-image img { width: 100%; height: auto; object-fit: cover; }
         .feed-interactions {
@@ -410,6 +546,7 @@
             display: flex; align-items: center; gap: 6px;
             padding: 8px 12px;
             border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
             font-size: 0.85rem;
         }
         .feed-actions button:hover { 
@@ -417,8 +554,9 @@
             color: var(--text-primary); 
         }
 
-        /* Sidebar */
-        .news-card h4 {
+        /* Right Sidebar */
+        .right-sidebar { position: sticky; top: 77px; }
+        .news-card h4, .suggestions h4 {
             font-size: 1rem;
             font-weight: 600;
             margin-bottom: 15px;
@@ -429,7 +567,7 @@
         .news-card h5 { font-size: 0.9rem; font-weight: 600; line-height: 1.3;}
         .news-card p { color: var(--text-secondary); font-size: 0.75rem; }
 
-        /* Footer */
+        /* Rodapé */
         .site-footer {
             width: 100%;
             background-color: var(--bg-page); 
@@ -439,6 +577,7 @@
             text-align: center; 
             font-size: 0.75rem; 
             color: var(--text-secondary);
+            transition: background-color var(--transition-fast), border-color var(--transition-fast);
         }
         .site-footer .footer-container {
             max-width: 1128px;
@@ -466,6 +605,7 @@
         .site-footer .credits {
             font-size: 0.7rem;
             line-height: 1.4;
+            padding: 0 10px;
         }
         .site-footer .collaboratorr {
             font-weight: bold;
@@ -477,7 +617,7 @@
             font-weight: 500;
         }
 
-        /* Modals */
+        /* --- ESTILOS GERAIS DO MODAL --- */
         .modal {
             position: fixed;
             z-index: 1000; 
@@ -491,11 +631,14 @@
             align-items: center;
             opacity: 0;
             transition: opacity 0.3s ease;
+            overflow-y: auto; 
         }
+
         .modal.show {
             display: flex;
             opacity: 1;
         }
+
         .modal-content {
             background-color: var(--bg-card);
             border-radius: var(--radius);
@@ -507,9 +650,11 @@
             transition: transform 0.3s ease;
             margin: 30px 15px; 
         }
+
         .modal.show .modal-content {
             transform: scale(1);
         }
+
         .modal-header {
             display: flex;
             justify-content: space-between;
@@ -517,24 +662,30 @@
             padding: 15px 20px;
             border-bottom: 1px solid var(--border-light);
         }
+
         .modal-header h2 {
             font-size: 1.1rem;
             font-weight: 600;
         }
+
         .modal-header .close-btn {
             background: none;
             border: none;
             font-size: 1.5rem;
             color: var(--text-secondary);
             cursor: pointer;
+            transition: color 0.2s;
         }
+
         .modal-header .close-btn:hover {
             color: var(--text-primary);
         }
+
         .modal-body {
             padding: 20px;
         }
 
+        /* Estilos Específicos do Modal de Postagem */
         .post-input-header {
             display: flex;
             align-items: center;
@@ -545,6 +696,7 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
+            flex-shrink: 0;
         }
         .post-input-header h4 {
             font-size: 1rem;
@@ -565,29 +717,44 @@
             font-size: 1rem;
             resize: none;
             outline: none;
+            transition: border-color 0.2s;
         }
         #post-text-area:focus {
             border-color: var(--color-primary);
         }
 
-        .form-group {
-            margin-bottom: 15px;
-        }
-        .form-group label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 5px;
-        }
-        .form-group select {
+        /* Estilos da Pré-Visualização de Imagem */
+        .image-preview-container {
+            position: relative;
             width: 100%;
-            padding: 10px;
+            max-height: 250px; 
             border: 1px solid var(--border-light);
-            border-radius: 4px;
-            background-color: var(--bg-input);
-            color: var(--text-primary);
-            font-size: 0.9rem;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        .image-preview-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .remove-image-btn {
+            position: absolute;
+            top: 5px; right: 5px;
+            background-color: rgba(44, 62, 80, 0.7);
+            color: white;
+            border: none;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.2s;
+        }
+        .remove-image-btn:hover {
+            background-color: rgba(192, 57, 43, 0.9);
         }
 
         .modal-footer {
@@ -597,9 +764,11 @@
             padding: 10px 20px;
             border-top: 1px solid var(--border-light);
         }
+
         .modal-footer .media-options {
             margin-right: auto; 
         }
+
         .modal-footer .media-options button {
             border: none; background: none;
             color: var(--text-secondary);
@@ -608,10 +777,13 @@
             cursor: pointer;
             padding: 8px;
             border-radius: 4px;
+            transition: background-color 0.2s;
         }
+
         .modal-footer .media-options button:hover {
             background-color: var(--bg-hover);
         }
+
         .post-submit-btn {
             padding: 8px 15px;
             border: none;
@@ -619,16 +791,180 @@
             font-weight: 600;
             font-size: 0.85rem;
             cursor: pointer;
+            transition: background-color 0.2s;
+            
             background-color: var(--color-primary);
             color: white;
         }
 
-        /* Student Stats */
+        .post-submit-btn:disabled {
+            background-color: var(--bg-hover);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* --- ESTILOS PARA FORMULÁRIO DO MODAL DE EDIÇÃO --- */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .form-group input[type="text"], 
+        .form-group input[type="url"],
+        .form-group input[type="tel"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            background-color: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-primary);
+            background-color: var(--bg-card);
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Estilos do Grupo de Edição de Foto */
+        .profile-photo-group {
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .profile-photo-group label {
+            font-size: 1rem;
+        }
+        .photo-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .current-photo-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+        }
+        #edit-avatar-preview {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-primary);
+        }
+        #photo-status {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            background-color: var(--color-primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .photo-actions .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .photo-actions .btn-secondary:hover {
+            background-color: #cacaca;
+        }
+        .photo-actions .btn-danger {
+            color: var(--color-secondary);
+        }
+        .photo-actions .btn-danger:hover {
+            background-color: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+        }
+
+        /* Estilos específicos para professor */
+        .candidates-list {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: var(--bg-input);
+            border-radius: var(--radius);
+        }
+
+        .candidate-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .candidate-item:last-child {
+            border-bottom: none;
+        }
+
+        /* ESTILOS CORRIGIDOS PARA BOTÕES "VER PERFIL" */
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            background: var(--color-primary);
+            color: white; /* Texto branco para melhor contraste */
+            border: 1px solid var(--color-primary);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .btn-small:hover {
+            background: color-mix(in srgb, var(--color-primary) 80%, transparent);
+            border-color: color-mix(in srgb, var(--color-primary) 80%, transparent);
+        }
+
+        /* Ajuste específico para o modo escuro */
+        body[data-theme="dark"] .btn-small {
+            background: var(--color-primary);
+            color: var(--bg-card); /* Fundo do card para melhor contraste no modo escuro */
+            border-color: var(--color-primary);
+        }
+
+        body[data-theme="dark"] .btn-small:hover {
+            background: color-mix(in srgb, var(--color-primary) 80%, transparent);
+        }
+
         .student-stats {
             display: flex;
             gap: 8px;
             margin: 10px 0;
         }
+
         .stat-badge {
             padding: 4px 8px;
             background: var(--color-primary);
@@ -638,7 +974,6 @@
             font-weight: 500;
         }
 
-        /* Projects Modal */
         .projects-header {
             display: flex;
             justify-content: space-between;
@@ -647,10 +982,12 @@
             padding-bottom: 15px;
             border-bottom: 1px solid var(--border-light);
         }
+
         .projects-stats {
             display: flex;
             gap: 15px;
         }
+
         .projects-stats span {
             padding: 5px 10px;
             background: var(--bg-input);
@@ -658,45 +995,32 @@
             font-size: 0.8rem;
             font-weight: 500;
         }
+
         .project-item {
             padding: 15px;
             border: 1px solid var(--border-light);
             border-radius: var(--radius);
             margin-bottom: 10px;
+            background: var(--bg-card);
         }
+
         .project-item h4 {
             margin: 0 0 5px 0;
             font-size: 1rem;
         }
+
         .project-item p {
             margin: 0 0 10px 0;
             color: var(--text-secondary);
             font-size: 0.8rem;
         }
+
         .project-actions {
             display: flex;
             gap: 8px;
         }
-        .btn-small {
-            padding: 4px 8px;
-            font-size: 0.7rem;
-            background: var(--color-primary);
-            color: white;
-            border: 1px solid var(--color-primary);
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .btn-small:hover {
-            background: color-mix(in srgb, var(--color-primary) 80%, transparent);
-        }
 
-        /* Mudança de cor para "Ver Todos os Alunos" */
-        .news-card .view-all {
-            color: #3498db;
-            font-weight: 600;
-        }
-
-        /* Responsive */
+        /* Responsividade Geral */
         @media (max-width: 1150px) {
             main.container {
                 grid-template-columns: 200px 1fr 280px; 
@@ -708,13 +1032,18 @@
                 grid-template-columns: 1fr;
                 padding: 15px;
             }
+            
             .left-sidebar, .right-sidebar { display: none; }
+            
             .top-header .container { flex-wrap: wrap; height: auto; padding-top: 10px; }
             .search-bar { order: 1; margin: 10px 0 0 0; max-width: 100%; }
+            
             nav { order: 2; width: 100%; justify-content: space-around; gap: 0; }
             .logo { order: 0; }
+            
             .popup { left: auto !important; right: 10px !important; transform: translateY(-10px) !important; }
         }
+
         @media (max-width: 600px) {
             main.container {
                 padding: 10px;
@@ -727,8 +1056,7 @@
         <div class="container">
             <div class="left">
                 <a href="#" class="logo">
-                    <i class="fas fa-network-wired"></i>
-                    <span class="link-part">Linke</span><span class="if-part">Dif</span>
+                    <i class="fas fa-network-wired"></i> Linke<span>Dif</span>
                 </a>
             </div>
             <div class="search-bar">
@@ -738,6 +1066,18 @@
             <nav role="navigation" aria-label="Navegação Principal">
                 <a href="#" class="active nav-item" aria-current="page"><i class="fas fa-home"></i>Início</a>
                 
+                <a href="#" class="rede-link nav-item" id="rede-toggle">
+                    <i class="fas fa-network-wired"></i>Rede
+                    <div class="popup rede-popup" aria-hidden="true">
+                        <div class="popup-header">Sua Rede</div>
+                        <div class="popup-body">
+                            <div class="notification-item">Alunos Orientados: Acesse seus orientandos.</div>
+                            <div class="notification-item">Colegas Professores: Conecte-se com outros docentes.</div>
+                            <a href="#" class="view-all">Ver Todos os Contatos</a>
+                        </div>
+                    </div>
+                </a>
+                
                 <a href="#" class="projetos-link nav-item" id="projetos-toggle">
                     <i class="fas fa-lightbulb"></i>Projetos
                     <div class="popup projetos-popup" aria-hidden="true">
@@ -746,6 +1086,30 @@
                             <div class="notification-item">Meus Projetos: Editar e gerenciar projetos ativos.</div>
                             <div class="notification-item">Novo Projeto: Criar nova oportunidade de pesquisa.</div>
                             <a href="#" class="view-all">Ver Todos os Projetos</a>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="messages-link nav-item" id="messages-toggle">
+                    <i class="fas fa-envelope"></i>Mensagens
+                    <div class="popup messages-popup" aria-hidden="true">
+                        <div class="popup-header">Mensagens</div>
+                        <div class="popup-body">
+                            <div class="notification-item">João Silva: Interessado no projeto PIBIC</div>
+                            <div class="notification-item">Maria Santos: Dúvida sobre TCC</div>
+                            <a href="#" class="view-all">Ver todas as Mensagens</a>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="#" class="notifications-link nav-item" id="notifications-toggle">
+                    <i class="fas fa-bell"></i>Notificações
+                    <div class="popup notifications-popup" aria-hidden="true">
+                        <div class="popup-header">Notificações Recentes</div>
+                        <div class="popup-body">
+                            <div class="notification-item">3 novas candidaturas para PIBIC</div>
+                            <div class="notification-item">Reunião de departamento amanhã</div>
+                            <a href="#" class="view-all">Ver todas as Notificações</a>
                         </div>
                     </div>
                 </a>
@@ -762,9 +1126,10 @@
                     
                     <div class="popup profile-popup" aria-hidden="true">
                         <div class="popup-header profile-info">
-                            <img id="popup-avatar" src="image.png" alt="Avatar do Professor">
+                            <img id="popup-avatar" src="image copy.png" alt="Avatar do Professor">
                             <div>
                                 <h4 id="popup-name">Prof. Gougres</h4>
+                                <small id="popup-role">Coordenador de Pesquisa | IFPI</small>
                             </div>
                         </div>
                         <div class="popup-body">
@@ -776,6 +1141,7 @@
                         </div>
                     </div>
                 </div>
+                
             </nav>
         </div>
     </header>
@@ -786,6 +1152,12 @@
                 <div class="cover"></div>
                 <div class="avatar"><img id="sidebar-avatar" src="image copy.png" alt="Foto do Professor"></div>
                 <h4 id="profile-name" style="text-align: center;">Prof. Gougres</h4>
+                <p id="profile-role" style="text-align: center;">Coordenador de Pesquisa | IFPI</p>
+                <div class="profile-stats">
+                    <a href="#">Projetos Ativos <span>5</span></a>
+                    <a href="#">Alunos Orientados <span>12</span></a>
+                    <a href="#">Publicações <span>8</span></a>
+                </div>
             </div>
         </aside>
 
@@ -797,27 +1169,47 @@
                 </div>
             </div>
 
+            <!-- Projeto com candidaturas -->
             <div class="card feed-item">
                 <div class="feed-author">
                     <img src="image copy.png" alt="Foto do Professor">
                     <div class="author-details">
                         <h5>Prof. Gougres <i class="fas fa-check-circle" style="color:var(--color-primary); font-size: 0.8rem;" title="Conta Verificada"></i></h5>
-                        <small>2h · <i class="fas fa-users"></i></small>
+                        <small>Coordenador de Pesquisa · 2h · <i class="fas fa-users"></i></small>
                     </div>
                 </div>
                 <div class="feed-content">
                     <p><strong>PROJETO PIBIC: Otimização de Algoritmos com IA</strong></p>
                     <p><strong>Descrição do Projeto:</strong> Este projeto visa desenvolver algoritmos otimizados utilizando técnicas de Inteligência Artificial para resolver problemas complexos em diversas áreas da computação.</p>
                     <p><strong>Requisitos do Projeto:</strong> Conhecimento em Python, noções básicas de Machine Learning, disponibilidade para 20h semanais.</p>
+
+                    <div class="candidates-list">
+                        <div class="candidate-item">
+                            <span>✅ João Silva (Informática)</span>
+                            <button class="btn-small">Ver Perfil</button>
+                        </div>
+                        <div class="candidate-item">
+                            <span>✅ Maria Santos (Eng. Computação)</span>
+                            <button class="btn-small">Ver Perfil</button>
+                        </div>
+                        <div class="candidate-item">
+                            <span>⏳ Pedro Oliveira (Sistemas)</span>
+                            <button class="btn-small">Avaliar</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="feed-interactions"></div>
+                <div class="feed-interactions">
+
+                </div>
                 <div class="feed-actions">
-                    <button class="edit-project-btn"><i class="fas fa-edit"></i> Editar Projeto</button>
-                    <button><i class="fas fa-list"></i> Ver Candidaturas</button>
+                    <button><i class="fas fa-edit"></i> Editar Projeto</button>
+                   
                     <button><i class="fas fa-share"></i> Compartilhar</button>
+                   
                 </div>
             </div>
 
+            <!-- Aluno buscando orientação -->
             <div class="card feed-item">
                 <div class="feed-author">
                     <img src="a.jpg" alt="Foto do Aluno">
@@ -832,7 +1224,7 @@
                     <p>Previsão de conclusão: Julho/2025</p>
                     <p>Habilidades: Python, TensorFlow, Análise de Dados</p>
                     <div class="student-stats">
-                        <span class="stat-badge"></span>
+                        
                         <span class="stat-badge">2 Projetos</span>
                         <span class="stat-badge">PIBIC 2023</span>
                     </div>
@@ -843,11 +1235,13 @@
                 </div>
                 <div class="feed-actions">
                     <button style="color: var(--color-primary);"><i class="fas fa-handshake"></i> Oferecer Orientação</button>
-                    <button class="view-profile-btn"><i class="fas fa-eye"></i> Ver Perfil Completo</button>
+                    <button><i class="fas fa-comment"></i> Enviar Mensagem</button>
+                    <button><i class="fas fa-eye"></i> Ver Perfil Completo</button>
                     <button><i class="fas fa-bookmark"></i> Salvar</button>
                 </div>
             </div>
 
+            <!-- Evento acadêmico -->
             <div class="card feed-item">
                 <div class="feed-author">
                     <img src="d.png" alt="Departamento">
@@ -876,9 +1270,33 @@
                     <button><i class="fas fa-list"></i> Ver Inscritos</button>
                 </div>
             </div>
+
         </section>
 
         <aside class="right-sidebar" aria-label="Painel do Professor">
+            <div class="card news-card">
+                <h4>Meus Projetos Ativos</h4>
+                <ul>
+                    <li>
+                        <h5>Otimização de Algoritmos com IA</h5>
+                        <p>PIBIC · 5 candidaturas</p>
+                    </li>
+                    <li>
+                        <h5>Sistema de Gestão Energética</h5>
+                        <p>FAPEPI · 2 bolsistas</p>
+                    </li>
+                    <li>
+                        <h5>Analisador de Dados Educacionais</h5>
+                        <p>TCC · Em andamento</p>
+                    </li>
+                    <li>
+                        <h5>Robótica Educacional</h5>
+                        <p>Extensão · 1 vaga</p>
+                    </li>
+                </ul>
+                <a href="#" class="view-all" style="display: block; text-align: center; margin-top: 10px;">+ Criar Novo Projeto</a>
+            </div>
+
             <div class="card news-card">
                 <h4>Lista de Perfis de Alunos</h4>
                 <ul>
@@ -888,7 +1306,7 @@
                     </li>
                     <li>
                         <h5>Maria Santos</h5>
-                        <p>Eng. Computação </p>
+                        <p>Eng. Computação</p>
                     </li>
                     <li>
                         <h5>Pedro Oliveira</h5>
@@ -899,8 +1317,9 @@
                         <p>Engenharia </p>
                     </li>
                 </ul>
-                <a href="#" class="view-all">Ver Todos os Alunos</a>
+                <a href="#" class="view-all" style="display: block; text-align: center; margin-top: 10px;">Ver Todos os Alunos</a>
             </div>
+            
         </aside>
     </main>
     
@@ -925,7 +1344,8 @@
         </div>
     </footer>
 
-    <!-- Modals -->
+    <!-- MODALS -->
+    
     <div id="post-modal" class="modal" aria-hidden="true">
         <div class="modal-content">
             <div class="modal-header">
@@ -952,10 +1372,16 @@
                         <option>Estágio</option>
                     </select>
                 </div>
+                
+                <div id="image-preview-container" class="image-preview-container" style="display: none;">
+                    <img id="post-image-preview" src="#" alt="Pré-visualização">
+                    <button id="remove-image-btn" class="remove-image-btn">&times;</button>
+                </div>
+                <input type="file" id="image-upload-input" accept="image/*" hidden>
             </div>
             <div class="modal-footer">
                 <div class="media-options">
-                    <button><i class="fas fa-image"></i> Anexar</button>
+                    <button id="trigger-image-upload"><i class="fas fa-image"></i> Anexar</button>
                     <button><i class="fas fa-file-alt"></i> Edital</button>
                 </div>
                 <button class="post-submit-btn" id="submit-post-btn">Publicar Oportunidade</button>
@@ -1003,79 +1429,10 @@
             </div>
         </div>
     </div>
-
-    <div id="edit-project-modal" class="modal" aria-hidden="true">
-        <div class="modal-content" style="max-width: 600px;">
-            <div class="modal-header">
-                <h2>Editar Projeto</h2>
-                <button class="close-btn" id="close-edit-project-modal-btn">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label for="project-title">Título do Projeto</label>
-                    <input type="text" id="project-title" value="Otimização de Algoritmos com IA">
-                </div>
-                <div class="form-group">
-                    <label for="project-description">Descrição</label>
-                    <textarea id="project-description" rows="4">Este projeto visa desenvolver algoritmos otimizados utilizando técnicas de Inteligência Artificial para resolver problemas complexos em diversas áreas da computação.</textarea>
-                </div>
-                <div class="form-group">
-                    <label for="project-requirements">Requisitos</label>
-                    <textarea id="project-requirements" rows="3">Conhecimento em Python, noções básicas de Machine Learning, disponibilidade para 20h semanais.</textarea>
-                </div>
-                <div class="form-group">
-                    <label for="project-vacancies">Vagas Disponíveis</label>
-                    <input type="number" id="project-vacancies" value="2" min="1">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="post-submit-btn">Salvar Alterações</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="profile-modal" class="modal" aria-hidden="true">
-        <div class="modal-content" style="max-width: 700px;">
-            <div class="modal-header">
-                <h2>Perfil do Aluno</h2>
-                <button class="close-btn" id="close-profile-modal-btn">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div style="display: flex; gap: 20px; margin-bottom: 20px;">
-                    <img src="/LinkDif/Imagens_Perf/student1.png" alt="Foto do Aluno" style="width: 100px; height: 100px; border-radius: 50%;">
-                    <div>
-                        <h3>Ana Rodrigues</h3>
-                        <p>Engenharia de Computação</p>
-                        <p>CR: 8.7 · 5º Período</p>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <h4>Habilidades Técnicas</h4>
-                    <p>Python, TensorFlow, Machine Learning, Análise de Dados, SQL</p>
-                </div>
-                
-                <div class="form-group">
-                    <h4>Projetos Realizados</h4>
-                    <ul>
-                        <li>Sistema de Recomendação - PIBIC 2023</li>
-                        <li>Análise de Dados Educacionais - Projeto de Extensão</li>
-                    </ul>
-                </div>
-                
-                <div class="form-group">
-                    <h4>Interesses de Pesquisa</h4>
-                    <p>Machine Learning aplicado à Saúde, Processamento de Imagens Médicas, Análise Preditiva</p>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="post-submit-btn"><i class="fas fa-handshake"></i> Oferecer Orientação</button>
-            </div>
-        </div>
-    </div>
     
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            //  1. FUNÇÕES GERAIS DE MODAL E POPUP 
             const openModal = (modalElement) => {
                 if (modalElement) {
                     modalElement.classList.add('show');
@@ -1106,19 +1463,22 @@
                 }
             };
 
-            // Theme toggle
+            //  2. CONFIGURAÇÕES DE TEMA - CORRIGIDO
             const themeToggleBtn = document.getElementById('theme-toggle');
             const savedTheme = localStorage.getItem('theme') || 'light';
             
+            // Aplicar tema salvo
             document.body.setAttribute('data-theme', savedTheme);
 
             themeToggleBtn.addEventListener('click', () => {
                 const currentTheme = document.body.getAttribute('data-theme');
                 const newTheme = currentTheme === 'light' ? 'dark' : 'light';
                 
+                // Aplicar novo tema
                 document.body.setAttribute('data-theme', newTheme);
                 localStorage.setItem('theme', newTheme);
                 
+                // Atualizar ícone
                 const themeIcon = themeToggleBtn.querySelector('i');
                 if (newTheme === 'dark') {
                     themeIcon.classList.remove('fa-moon');
@@ -1129,7 +1489,7 @@
                 }
             });
 
-            // Popup toggles
+            // 3. GATILHOS DA HEADER 
             document.querySelectorAll('[id$="-toggle"]').forEach(toggle => {
                 toggle.addEventListener('click', (e) => {
                     e.preventDefault();
@@ -1141,7 +1501,6 @@
                 });
             });
 
-            // Close popups when clicking outside
             document.addEventListener('click', (e) => {
                 if (!e.target.closest('nav') && !e.target.closest('.popup')) {
                     document.querySelectorAll('.popup.show').forEach(popup => {
@@ -1151,7 +1510,7 @@
                 }
             });
 
-            // Search functionality
+            // 4. BUSCA DE ALUNOS
             const searchStudentsInput = document.getElementById('search-students');
             if (searchStudentsInput) {
                 searchStudentsInput.addEventListener('input', (e) => {
@@ -1162,7 +1521,7 @@
                 });
             }
 
-            // Projects modal
+            // 5. GERENCIAMENTO DE PROJETOS
             const manageProjectsBtn = document.getElementById('manage-projects-btn');
             const projectsModal = document.getElementById('projects-modal');
             const closeProjectsModalBtn = document.getElementById('close-projects-modal-btn');
@@ -1179,7 +1538,7 @@
                 });
             }
 
-            // Offer guidance
+            // 6. OFERECER ORIENTAÇÃO
             document.querySelectorAll('button').forEach(button => {
                 if (button.textContent.includes('Oferecer Orientação')) {
                     button.addEventListener('click', function() {
@@ -1194,36 +1553,31 @@
                 }
             });
 
-            // Post modal
+            // 7. MODAL DE POSTAGEM
             const postModal = document.getElementById('post-modal');
             const closePostModalBtn = document.getElementById('close-post-modal-btn');
             const openPostModalShortcut = document.getElementById('open-post-modal-shortcut');
 
             openPostModalShortcut.addEventListener('click', () => openModal(postModal));
-            closePostModalBtn.addEventListener('click', () => closeModal(postModal));
-
-            // Edit project modal
-            const editProjectModal = document.getElementById('edit-project-modal');
-            const closeEditProjectModalBtn = document.getElementById('close-edit-project-modal-btn');
             
-            document.querySelectorAll('.edit-project-btn').forEach(btn => {
-                btn.addEventListener('click', () => openModal(editProjectModal));
+            closePostModalBtn.addEventListener('click', () => {
+                closeModal(postModal);
             });
-            closeEditProjectModalBtn.addEventListener('click', () => closeModal(editProjectModal));
 
-            // Profile modal
-            const profileModal = document.getElementById('profile-modal');
-            const closeProfileModalBtn = document.getElementById('close-profile-modal-btn');
-            
-            document.querySelectorAll('.view-profile-btn').forEach(btn => {
-                btn.addEventListener('click', () => openModal(profileModal));
-            });
-            closeProfileModalBtn.addEventListener('click', () => closeModal(profileModal));
-
-            // Close modals when clicking outside
+            // 8. FECHAR MODAIS CLICANDO FORA
             document.addEventListener('click', (e) => {
                 if (e.target.classList.contains('modal')) {
                     closeModal(e.target);
+                }
+            });
+            
+            // 9. VER PERFIL - Redirecionar para página de perfil
+            document.querySelectorAll('.btn-small').forEach(button => {
+                if (button.textContent.includes('Ver Perfil')) {
+                    button.addEventListener('click', function() {
+                        // Simular redirecionamento para página de perfil
+                        window.location.href = 'perfil-usuario.html';
+                    });
                 }
             });
         });
